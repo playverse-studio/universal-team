@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"id": "universal_team",
+	"version": "${version}",
+	"name": "Universal Team",
+	"description": "Teams, team chat and tab list symbols.",
+	"authors": [
+		"Playverse"
+	],
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			{
+				"value": "io.github.playverse.team.UniversalTeam",
+				"adapter": "kotlin"
+			}
+		],
+		"client": [
+			{
+				"value": "io.github.playverse.team.client.ClientTeams",
+				"adapter": "kotlin"
+			}
+		]
+	},
+	"mixins": [
+		{
+			"config": "universal_team.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.17.2",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*",
+		"universal_nickname": "*"
+	}
+}
