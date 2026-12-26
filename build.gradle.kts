@@ -24,6 +24,15 @@ loom {
 	}
 }
 
+// Without the sibling checkouts, as on JitPack, use the published mods.
+val isLocal = gradle.parent != null || gradle.includedBuilds.any { it.name == "universal-nickname" }
+
+repositories {
+	maven("https://jitpack.io") {
+		content { includeGroup("com.github.playverse-studio") }
+	}
+}
+
 dependencies {
 	minecraft("com.mojang:minecraft:${providers.gradleProperty("minecraft_version").get()}")
 	mappings(loom.officialMojangMappings())
@@ -32,9 +41,13 @@ dependencies {
 	modImplementation("net.fabricmc.fabric-api:fabric-api:${providers.gradleProperty("fabric_api_version").get()}")
 	modImplementation("net.fabricmc:fabric-language-kotlin:${providers.gradleProperty("fabric_kotlin_version").get()}")
 
-	implementation("io.github.playverse:universal-nickname") {
-		targetConfiguration = "namedElements"
-		isTransitive = false
+	if (isLocal) {
+		implementation("io.github.playverse:universal-nickname") {
+			targetConfiguration = "namedElements"
+			isTransitive = false
+		}
+	} else {
+		modImplementation("com.github.playverse-studio:universal-nickname:${providers.gradleProperty("universal_nickname_version").get()}")
 	}
 }
 

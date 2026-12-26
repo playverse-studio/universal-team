@@ -41,19 +41,15 @@ Teams.of(player)?.broadcast(server, Component.literal("화이팅!"))
 
 ### 의존성 추가
 
-`settings.gradle.kts`
-
-```kotlin
-includeBuild("mods/universal-nickname")
-includeBuild("mods/universal-team")
-```
-
 `build.gradle.kts`
 
 ```kotlin
-implementation("io.github.playverse:universal-team") {
-	targetConfiguration = "namedElements"
-	isTransitive = false
+repositories {
+	maven("https://jitpack.io")
+}
+
+dependencies {
+	modImplementation("com.github.playverse-studio:universal-team:1.0.0")
 }
 ```
 
@@ -65,7 +61,7 @@ implementation("io.github.playverse:universal-team") {
 
 ## 빌드
 
-단독으로 빌드하려면 `universal-nickname`을 옆 폴더에 받아 두세요.
+관련 모드가 옆 폴더에 있으면 그 소스를 쓰고, 없으면 JitPack 등에서 받습니다.
 
 ```
 ./gradlew build
