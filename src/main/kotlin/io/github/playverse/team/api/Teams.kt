@@ -92,6 +92,7 @@ object Teams {
         teamsByName.remove(team.name)
         team.members.forEach { teamsByPlayer.remove(it.uuid) }
         changed()
+        TeamEvents.DELETED.invoker().onDeleted(team)
     }
 
     /** Adds a player to a team, moving them out of their current one. */
