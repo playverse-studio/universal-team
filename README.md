@@ -59,7 +59,7 @@ repositories {
 }
 
 dependencies {
-	modImplementation("com.github.playverse-studio:universal-team:1.1.0")
+	modImplementation("com.github.playverse-studio:universal-team:1.1.1")
 }
 ```
 
