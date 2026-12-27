@@ -12,6 +12,7 @@ internal object UniversalTeam : ModInitializer {
     val LOGGER: Logger = LoggerFactory.getLogger(MOD_ID)
 
     override fun onInitialize() {
+        TeamConfig
         TeamSync.register()
         Teams.register()
         TeamChat.register()

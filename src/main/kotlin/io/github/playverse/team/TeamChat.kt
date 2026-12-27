@@ -24,6 +24,7 @@ internal object TeamChat {
 
         ServerMessageEvents.ALLOW_CHAT_MESSAGE.register { message, sender, _ ->
             if (sender.uuid !in enabledPlayers) {
+                if (!TeamConfig.formatsGlobalChat) return@register true
                 sender.server.playerList.broadcastSystemMessage(format(null, sender, message), false)
                 return@register false
             }
@@ -45,11 +46,12 @@ internal object TeamChat {
 
     private fun format(team: Team?, sender: ServerPlayer, message: PlayerChatMessage): Component =
         Component.empty()
-            .append(team?.tag() ?: Component.literal("[전체]").withStyle(ChatFormatting.GRAY))
-            .append(" ")
+            .append(team?.tag()?.append(" ") ?: globalTag())
             .append(Nicknames.displayNameOf(sender))
             .append(": ")
             .append(message.decoratedContent())
+
+    private fun globalTag() = TeamConfig.globalTag.let { if (it.isBlank()) Component.empty() else Component.literal("$it ").withStyle(ChatFormatting.GRAY) }
 
     fun registerCommands(dispatcher: CommandDispatcher<CommandSourceStack>) {
         dispatcher.register(Commands.literal("tc").executes { context ->

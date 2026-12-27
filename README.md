@@ -2,7 +2,7 @@
 
 팀, 팀 채팅, TAB 팀 심볼을 관리하는 Fabric 모드 (Minecraft 1.21.1)
 
-[Universal Nickname](https://github.com/playverse-studio/universal-nickname)과 Fabric Language Kotlin이 필요합니다.
+[Universal Nickname](https://github.com/playverse-studio/universal-nickname), [Universal Config](https://github.com/playverse-studio/universal-config), Fabric Language Kotlin이 필요합니다.
 
 ## 명령어
 
@@ -24,6 +24,16 @@
 | `/teams leader <팀> <플레이어>` | 팀장 지정 |
 | `/teams color <팀> <색상>`, `/teams symbol <팀> [심볼]` | 색상, 심볼 변경 |
 | `/teams tab on\|off` | TAB 심볼 표시 |
+
+## 설정
+
+[Universal Config](https://github.com/playverse-studio/universal-config)의 설정 창이나 `/configs`로 바꿉니다.
+
+| 항목 | 설명 |
+|---|---|
+| `tab.symbols` | TAB 목록에 팀 심볼 표시 (내 설정) |
+| `chat.format` | 전체 채팅을 팀 채팅과 같은 모양으로 표시. 끄면 마인크래프트 기본 모양 (서버 설정) |
+| `chat.global_tag` | 전체 채팅 머리말, 기본 `[전체]` (서버 설정) |
 
 ## API
 
@@ -49,7 +59,7 @@ repositories {
 }
 
 dependencies {
-	modImplementation("com.github.playverse-studio:universal-team:1.0.0")
+	modImplementation("com.github.playverse-studio:universal-team:1.1.0")
 }
 ```
 

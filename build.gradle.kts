@@ -42,11 +42,16 @@ dependencies {
 	modImplementation("net.fabricmc:fabric-language-kotlin:${providers.gradleProperty("fabric_kotlin_version").get()}")
 
 	if (isLocal) {
+		implementation("io.github.playverse:universal-config") {
+			targetConfiguration = "namedElements"
+			isTransitive = false
+		}
 		implementation("io.github.playverse:universal-nickname") {
 			targetConfiguration = "namedElements"
 			isTransitive = false
 		}
 	} else {
+		modImplementation("com.github.playverse-studio:universal-config:${providers.gradleProperty("universal_config_version").get()}")
 		modImplementation("com.github.playverse-studio:universal-nickname:${providers.gradleProperty("universal_nickname_version").get()}")
 	}
 }

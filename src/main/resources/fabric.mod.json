@@ -35,6 +35,7 @@
 		"java": ">=21",
 		"fabric-api": "*",
 		"fabric-language-kotlin": "*",
+		"universal_config": "*",
 		"universal_nickname": "*"
 	}
 }

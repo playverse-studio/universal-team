@@ -1,0 +1,11 @@
+{
+	"config.universal_team.title": "Teams",
+	"config.universal_team.tab": "Tab list",
+	"config.universal_team.tab.symbols": "Show team symbols",
+	"config.universal_team.tab.symbols.description": "Only while the server has them on with /teams tab on.",
+	"config.universal_team.chat": "Chat",
+	"config.universal_team.chat.format": "Format global chat",
+	"config.universal_team.chat.format.description": "If off, global chat looks like in vanilla Minecraft.",
+	"config.universal_team.chat.global_tag": "Global chat tag",
+	"config.universal_team.chat.global_tag.description": "Leave it empty to show only the name."
+}

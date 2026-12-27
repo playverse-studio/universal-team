@@ -1,0 +1,11 @@
+{
+	"config.universal_team.title": "팀",
+	"config.universal_team.tab": "TAB 목록",
+	"config.universal_team.tab.symbols": "팀 심볼 표시",
+	"config.universal_team.tab.symbols.description": "서버에서 /teams tab on으로 켰을 때만 보입니다.",
+	"config.universal_team.chat": "채팅",
+	"config.universal_team.chat.format": "전체 채팅 꾸미기",
+	"config.universal_team.chat.format.description": "끄면 전체 채팅이 마인크래프트 기본 모양으로 나옵니다.",
+	"config.universal_team.chat.global_tag": "전체 채팅 머리말",
+	"config.universal_team.chat.global_tag.description": "비우면 이름만 나옵니다."
+}
