@@ -23,7 +23,7 @@ private typealias Context = CommandContext<CommandSourceStack>
 internal object TeamCommand {
 
     fun register(dispatcher: CommandDispatcher<CommandSourceStack>) {
-        val root = dispatcher.register(
+        dispatcher.register(
             literal("teams")
                 .then(literal("list").executes(::list))
                 .then(literal("info").then(teamArgument().executes(::info)))
@@ -59,7 +59,6 @@ internal object TeamCommand {
                         .then(literal("off").executes { tab(it, false) })
                 )
         )
-        dispatcher.register(literal("팀").redirect(root))
     }
 
     private fun list(context: Context): Int {
