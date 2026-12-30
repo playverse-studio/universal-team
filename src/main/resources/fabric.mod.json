@@ -11,16 +11,10 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			{
-				"value": "io.github.playverse.team.UniversalTeam",
-				"adapter": "kotlin"
-			}
+			"io.github.playverse.team.UniversalTeamFabric"
 		],
 		"client": [
-			{
-				"value": "io.github.playverse.team.client.ClientTeams",
-				"adapter": "kotlin"
-			}
+			"io.github.playverse.team.client.ClientTeamsFabric"
 		]
 	},
 	"mixins": [
